@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sidra! ❤️ | Rehman Loves Sidra</title>
+
+    <!-- Google Fonts: Urdu Nastaliq + Cinzel + Dancing Script + Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseGold: '#e8b4b8',
+                        goldAccent: '#ffd700',
+                        deepViolet: '#1a0b2e',
+                        luxuryPurple: '#2d124d',
+                    },
+                    fontFamily: {
+                        dancing: ['"Dancing Script"', 'cursive'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        poppins: ['"Poppins"', 'sans-serif'],
+                        urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2d124d 0%, #100520 70%, #05010a 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Luxury Styling */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+        }
+
+        /* Envelope Entrance Styling */
+        .envelope-container {
+            perspective: 1000px;
+        }
+
+        .envelope {
+            width: 290px;
+            height: 185px;
+            background: #be123c;
+            position: relative;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .envelope:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 145px solid transparent;
+            border-right: 145px solid transparent;
+            border-top: 105px solid #e11d48;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Photo Cards */
+        .polaroid-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 10px 35px 10px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 8px;
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            color: #2d124d;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Tap Floating Heart Particle */
+        .tap-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 22px;
+            animation: floatUpFade 1s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-70px) scale(1.6); }
+        }
+
+        /* Shake animation for wrong password */
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        /* Pop Out Transition */
+        .pop-out {
+            animation: popOutAnim 0.7s forwards ease-in-out;
+        }
+
+        @keyframes popOutAnim {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(0.2); display: none; }
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.2;
+            direction: rtl;
+        }
+
+        /* 3D Gift Box & Spin Animation Styles */
+        .gift-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .gift-box:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        @keyframes spinZoomItem {
+            0% { transform: scale(0.1) rotate(0deg); opacity: 0; }
+            60% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+
+        .spin-zoom-anim {
+            animation: spinZoomItem 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-3 md:p-6 relative selection:bg-rose-500 selection:text-white" onclick="handleGlobalClick(event)">
+
+    <!-- Ambient Glowing Background Orbs -->
+    <div class="fixed top-1/4 left-10 w-80 h-80 bg-rose-600/20 rounded-full filter blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-1/4 right-10 w-96 h-96 bg-purple-600/20 rounded-full filter blur-[130px] pointer-events-none"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Floating Audio Control Toolbar -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="soundBtn" onclick="toggleAudio(event)" title="Toggle Music" 
+            class="flex items-center justify-center px-4 h-11 rounded-full glass-panel hover:bg-rose-500/30 transition-all transform active:scale-95 border border-white/20 gap-2 shadow-xl">
+            <span id="soundIcon" class="text-lg">🎵</span>
+            <span id="soundLabel" class="text-xs text-amber-200 font-semibold hidden sm:inline">Play Melody</span>
+        </button>
+
+        <button onclick="triggerSuperFireworks(event)" title="Fireworks" 
+            class="flex items-center justify-center w-11 h-11 rounded-full glass-panel hover:bg-amber-500/30 transition-all transform active:scale-95 border border-white/20 shadow-xl">
+            <span class="text-lg">🎉</span>
+        </button>
+    </div>
+
+    <!-- STAGE 1: PASSWORD GATE SCREEN -->
+    <div id="passwordGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-2xl transition-all duration-700">
+        <div id="passwordCard" class="w-full max-w-4xl glass-panel gold-glow rounded-3xl p-5 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center shadow-2xl relative overflow-hidden">
+            
+            <!-- Left Side: Password Picture (passpic1) -->
+            <div class="relative group rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-xl h-64 md:h-80 bg-purple-950/40">
+                <img id="passImg" src="passpic1" onerror="loadSmartImage(this, 'passpic1')" alt="Special Picture" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                    <p class="font-dancing text-amber-200 text-lg md:text-xl font-bold drop-shadow-md">
+                        A Private Space For My Queen Sidra 👑
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side: Password Form (Password: Mansi) -->
+            <div class="space-y-5 text-center md:text-left">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold uppercase tracking-wider">
+                        <span>🔒</span>
+                        <span>Protected Surprise</span>
+                    </div>
+                    <h2 class="font-cinzel text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-200 to-rose-400">
+                        Enter Passcode
+                    </h2>
+                    <p class="text-xs text-rose-200/90 font-medium">What is our name? 💕</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="relative">
+                        <input type="password" id="passInput" placeholder="Enter password..." 
+                            onkeyup="if(event.key==='Enter') checkPassword()"
+                            class="w-full px-5 py-3.5 rounded-2xl bg-white/10 border-2 border-amber-400/40 text-amber-100 placeholder-rose-300/50 focus:outline-none focus:border-amber-300 focus:bg-white/15 transition-all text-sm font-medium tracking-wide">
+                    </div>
+
+                    <button onclick="checkPassword()" 
+                        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600 font-bold text-sm tracking-wider text-white shadow-xl hover:from-rose-600 hover:to-amber-600 transition-all transform active:scale-95 border border-amber-300/40">
+                        Unlock Surprise ✨
+                    </button>
+
+                    <p id="errorMsg" class="text-xs text-rose-400 font-medium hidden">❌ Incorrect Password! Hint: It starts with 'M'</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 2: ENVELOPE SCREEN -->
+    <div id="envelopeScreen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-xl hidden">
+        <div class="text-center space-y-6 envelope-container max-w-md w-full">
+            
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-4 py-1 text-xs font-bold tracking-widest text-amber-300 uppercase bg-black/60 rounded-full border border-amber-400/50 shadow-xl">
+                    <span>👑</span>
+                    <span class="font-dancing text-sm capitalize text-amber-200">Rehman Loves Sidra</span>
+                    <span>❤️</span>
+                </div>
+
+                <h2 class="font-cinzel text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-200 to-rose-400 drop-shadow-md">
+                    Something Special For Sidra From Rehman ❤️
+                </h2>
+            </div>
+
+            <!-- Envelope Object -->
+            <div id="envelopeObj" class="envelope mx-auto flex items-center justify-center my-4" onclick="openEnvelope()">
+                <div class="envelope-flap"></div>
+                <div class="z-10 text-center space-y-1">
+                    <div class="w-12 h-12 rounded-full bg-amber-400/90 text-purple-950 font-bold flex items-center justify-center mx-auto shadow-lg border-2 border-white text-xl">
+                        ✉️
+                    </div>
+                    <span class="font-dancing text-amber-100 text-base font-semibold block">Open Me Sidra ❤️</span>
+                </div>
+            </div>
+
+            <!-- Envelope Action Buttons -->
+            <div class="flex items-center justify-center gap-4 pt-2">
+                <button onclick="openEnvelope()" 
+                    class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 font-semibold text-xs text-white shadow-xl hover:scale-105 active:scale-95 transition-all">
+                    Open ✉️
+                </button>
+                <button onclick="lockAgain()" 
+                    class="px-5 py-2.5 rounded-xl bg-white/10 text-rose-200 font-semibold text-xs border border-white/20 hover:bg-white/20 active:scale-95 transition-all">
+                    Back ↩️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 3: MAIN BIRTHDAY WISH PAGE (Couple Pic + Urdu Shayari + Husband Wish) -->
+    <main id="mainWishPage" class="w-full max-w-2xl glass-panel rounded-3xl p-4 md:p-8 z-10 relative overflow-hidden hidden my-8 border border-amber-400/30">
+        
+        <!-- Header -->
+        <header class="text-center space-y-2 pb-6 border-b border-white/10">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                <span>✨</span>
+                <span>Happy Birthday My Queen</span>
+                <span>✨</span>
+            </div>
+            <h1 class="font-cinzel text-2xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-200 to-rose-400">
+                Happy Birthday Sidra! ❤️
+            </h1>
+            <p class="font-dancing text-amber-200 text-lg md:text-xl">From Your Loving Husband Rehman</p>
+        </header>
+
+        <!-- Couple Picture Showcase -->
+        <section class="my-6">
+            <div class="polaroid-card aspect-[4/5] max-w-sm mx-auto shadow-2xl hover:scale-105 transition-transform" onclick="openLightbox(this.querySelector('img').src)">
+                <img id="coupleImg" src="pic_couple" onerror="loadSmartImage(this, 'pic_couple')" alt="Rehman & Sidra">
+                <span class="polaroid-caption">Rehman ❤️ Sidra — Forever Together</span>
+            </div>
+        </section>
+
+        <!-- Beautiful Urdu Shayari Section (In Urdu Script) -->
+        <section class="my-8 p-5 md:p-7 bg-purple-950/40 rounded-3xl border border-amber-400/30 text-center space-y-6 backdrop-blur-md shadow-xl">
+            <div class="inline-block px-3 py-1 bg-rose-500/20 rounded-full border border-rose-400/30 text-rose-200 text-xs font-semibold">
+                🌹 خصوصی اردو شاعری 🌹
+            </div>
+
+            <!-- Multiple Verses of Genuine Urdu Shayari -->
+            <div class="space-y-6 urdu-text text-amber-200 text-lg md:text-2xl font-bold drop-shadow-md">
+                <p class="leading-loose">
+                    تُمہاری مُسکراہٹ سے رَوشن مِیری ہر صُبح ہُوتی ہے،<br>
+                    تُم ساتھ ہو تو دُنیا کی ہر خُوشی مِیری ہُوتی ہے۔
+                </p>
+
+                <p class="leading-loose border-t border-amber-400/20 pt-4">
+                    میری زندگی کی ہر معطر فضا تم سے ہے،<br>
+                    میرے دل میں دھڑکتی ہر ایک صدا تم سے ہے۔
+                </p>
+
+                <p class="leading-loose border-t border-amber-400/20 pt-4">
+                    خُدا کرے کہ تیری زِندگی میں کوئی غم نہ آئے،<br>
+                    سدا تُم ہنستی رہو اور لبوں پر یہ تبسّم کبھی کم نہ ہو۔
+                </p>
+
+                <p class="leading-loose border-t border-amber-400/20 pt-4">
+                    تم کو چاہا ہے اور چاہتے ہی رہیں گے،<br>
+                    تم سے پیار کیا ہے اور حد سے زیادہ کرتے رہیں گے۔
+                </p>
+            </div>
+        </section>
+
+        <!-- Emotional Long Romantic Birthday Wish from Husband in Roman Urdu -->
+        <section class="my-6 p-5 md:p-7 bg-black/40 rounded-3xl border border-white/10 space-y-4 text-left font-poppins">
+            <h3 class="font-cinzel text-lg md:text-xl text-amber-300 font-bold border-b border-amber-400/20 pb-2">
+                💌 Heartfelt Message From Rehman:
+            </h3>
+
+            <div class="text-xs md:text-sm text-rose-100/90 leading-relaxed space-y-3 font-light">
+                <p class="font-dancing text-xl text-amber-200 font-bold">
+                    Meri Sab Se Pyari Biwi, Meri Humsafar, Meri Rani Sidra ❤️
+                </p>
+
+                <p>
+                    Aaj ka din meri zindagi ka sab se khoobsurat aur khaas din hai, kyun ke aaj ke din Allah Ta'ala ne is duniya mein meri sab se badi naemat—yani tumhein paida kiya tha. Tumhare meri zindagi mein aane se pehle, meri duniya ek aam si duniya thi, lekin tumne aakar ise ek khoobsurat jannat bana diya.
+                </p>
+
+                <p>
+                    Sidra, tum sirf meri biwi nahi ho, tum meri sab se achhi dost, meri taqat, mera sukoon aur mera pura jahan ho. Jab tum muskuraati ho toh lagta hai jaise duniya ki saari khushiyan ek jagah simat aayi hain. Tumhari chhoti chhoti baatein, tumhara mera khayal rakhna, aur tumhari be-intha mohabbat ne mere dil ko hamesha ke liye jeet liya hai.
+                </p>
+
+                <p>
+                    Main Allah ka jitna shukr ada karoon kam hai ke usne mujhe tum jaisa humsafar diya. Meri har dua mein bas tumhari hifazat, tumhari sehat, aur tumhari muskurahat hoti hai. Main waada karta hoon ke zindagi ke har mod par, har khushi aur gham mein, hamesha tumhare saath shana-ba-shana khada rahunga. Tumhe duniya ki har khushi dena meri zindagi ka sab se bada maqsad hai.
+                </p>
+
+                <p class="font-semibold text-amber-200">
+                    Salgirah Bohat Bohat Mubarak Ho Meri Jaan Sidra! May Allah bless you with a long, happy, healthy, and prosperous life ahead. Always keep smiling, because your smile is my whole world!
+                </p>
+
+                <p class="text-right font-dancing text-xl text-rose-300 pt-3">
+                    — Forever & Always Yours, Rehman ❤️
+                </p>
+            </div>
+        </section>
+
+        <!-- Next Button for 3-Photo Popup Explosion -->
+        <div class="text-center pt-4">
+            <button onclick="triggerPhotoExplosion()" 
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600 font-extrabold text-sm md:text-base tracking-wider text-white shadow-2xl hover:from-rose-600 hover:to-amber-600 transition-all transform active:scale-95 border border-amber-300/50">
+                Next Surprise For Sidra ➔ ✨
+            </button>
+        </div>
+    </main>
+
+    <!-- STAGE 4: POPUP SURPRISE MODAL -->
+    <div id="explosionModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-purple-950/90 via-rose-950/90 to-black/95 backdrop-blur-2xl hidden">
+        <div class="relative w-full max-w-3xl glass-panel bg-gradient-to-b from-purple-900/95 via-rose-950/90 to-purple-950/95 rounded-3xl p-5 md:p-8 border-2 border-amber-400/60 shadow-[0_0_60px_rgba(251,191,36,0.35)] text-center space-y-6 max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="closeExplosionModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-sm">✕</button>
+
+            <div class="space-y-2">
+                <div class="text-4xl animate-bounce">🎉👑💖</div>
+                <h2 class="font-cinzel text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-200 to-rose-400">
+                    Happy Birthday Sidra!
+                </h2>
+                <p class="font-dancing text-amber-200 text-lg">My Queen • My Everything • My World</p>
+            </div>
+
+            <!-- 3 Photos Pop Up Grid (pic1, pic2, pic3) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
+                <!-- Pic 1 -->
+                <div class="polaroid-card h-64 sm:h-72 cursor-pointer transform hover:scale-105 transition-all" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="pic1" onerror="loadSmartImage(this, 'pic1')" alt="Sidra 1">
+                    <span class="polaroid-caption">My Beautiful Queen 👑</span>
+                </div>
+                <!-- Pic 2 -->
+                <div class="polaroid-card h-64 sm:h-72 cursor-pointer transform hover:scale-105 transition-all" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="pic2" onerror="loadSmartImage(this, 'pic2')" alt="Sidra 2">
+                    <span class="polaroid-caption">Har Ada Mein Jadoo ✨</span>
+                </div>
+                <!-- Pic 3 -->
+                <div class="polaroid-card h-64 sm:h-72 cursor-pointer transform hover:scale-105 transition-all" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="pic3" onerror="loadSmartImage(this, 'pic3')" alt="Sidra 3">
+                    <span class="polaroid-caption">Forever Loved 💖</span>
+                </div>
+            </div>
+
+            <div class="p-4 bg-amber-500/10 border border-amber-400/30 rounded-2xl">
+                <p class="font-dancing text-xl text-amber-200">
+                    "Tumse hi meri har khushi hai, Tumse hi mera jahan hai..."
+                </p>
+            </div>
+
+            <!-- Gift Button inside Explosion Modal -->
+            <button onclick="openGiftModal()" class="w-full py-4 bg-gradient-to-r from-amber-400 via-rose-500 to-purple-600 rounded-2xl font-extrabold text-sm md:text-base text-white shadow-2xl hover:scale-[1.02] active:scale-95 transition-all border border-amber-300">
+                Gift for Sidra 🎁✨
+            </button>
+        </div>
+    </div>
+
+    <!-- STAGE 5: GIFT BOX SELECTION MODAL -->
+    <div id="giftModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-2xl hidden">
+        <div class="relative w-full max-w-xl glass-panel bg-gradient-to-b from-purple-950 via-rose-950 to-black rounded-3xl p-5 md:p-8 border-2 border-amber-400/60 shadow-[0_0_50px_rgba(251,191,36,0.3)] text-center space-y-6">
+            
+            <button onclick="closeGiftModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold text-sm">✕</button>
+
+            <!-- Gift Title Text -->
+            <div class="space-y-2">
+                <h2 class="font-cinzel text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-200 to-rose-400">
+                    Choose your gift box meri bubu 🐱
+                </h2>
+                <p class="text-xs text-rose-200/80 font-poppins">Tap any 1 box to unwrap your special surprise!</p>
+            </div>
+
+            <!-- 3 Gift Boxes in 1 Row -->
+            <div id="giftBoxesContainer" class="grid grid-cols-3 gap-3 md:gap-5 my-6">
+                <!-- Box 1 -->
+                <div onclick="openGiftBox(1)" class="gift-box glass-panel p-4 rounded-2xl border-2 border-amber-400/40 bg-purple-900/40 text-center hover:border-amber-300">
+                    <div class="text-4xl md:text-5xl animate-bounce">🎁</div>
+                    <span class="block mt-2 text-xs font-bold text-amber-200 font-poppins">Box 1</span>
+                </div>
+
+                <!-- Box 2 -->
+                <div onclick="openGiftBox(2)" class="gift-box glass-panel p-4 rounded-2xl border-2 border-amber-400/40 bg-purple-900/40 text-center hover:border-amber-300">
+                    <div class="text-4xl md:text-5xl animate-bounce [animation-delay:200ms]">🎁</div>
+                    <span class="block mt-2 text-xs font-bold text-amber-200 font-poppins">Box 2</span>
+                </div>
+
+                <!-- Box 3 -->
+                <div onclick="openGiftBox(3)" class="gift-box glass-panel p-4 rounded-2xl border-2 border-amber-400/40 bg-purple-900/40 text-center hover:border-amber-300">
+                    <div class="text-4xl md:text-5xl animate-bounce [animation-delay:400ms]">🎁</div>
+                    <span class="block mt-2 text-xs font-bold text-amber-200 font-poppins">Box 3</span>
+                </div>
+            </div>
+
+            <!-- Opened Gift Display Stage (Zooms big & rotates 360 deg) -->
+            <div id="giftRevealStage" class="hidden flex-col items-center justify-center space-y-4 py-4">
+                <div id="giftItemGraphic" class="p-6 rounded-3xl bg-white/10 border-2 border-amber-300/60 shadow-2xl max-w-xs mx-auto">
+                    <!-- Dynamic Gift Content Inserted via JS -->
+                </div>
+            </div>
+
+            <!-- Final Love Message from Rehman -->
+            <div id="finalHusbandMessage" class="hidden mt-6 p-5 rounded-2xl bg-gradient-to-r from-rose-900/60 via-amber-900/60 to-purple-900/60 border border-amber-400/60 text-center shadow-2xl space-y-2">
+                <p class="font-dancing text-xl md:text-2xl text-amber-200 font-extrabold drop-shadow">
+                    "Kesa laga mera is special tareeqay se apko wish karna meri jaan? ❤️"
+                </p>
+                <p class="text-xs text-rose-300 font-poppins font-medium">— Forever Yours, Rehman 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Full Image View -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 hidden" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-amber-400/50 shadow-2xl object-contain">
+    </div>
+
+    <script>
+        // State variables
+        let isAudioPlaying = false;
+        let audioCtx = null;
+
+        // Auto Image Format Resolver (.jpg, .png, .jpeg, .webp, .JPG)
+        function loadSmartImage(img, baseName) {
+            if (img.dataset.failedAttempts) {
+                let attempts = parseInt(img.dataset.failedAttempts);
+                const exts = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.webp'];
+                if (attempts < exts.length) {
+                    img.dataset.failedAttempts = attempts + 1;
+                    img.src = baseName + exts[attempts];
+                    return;
+                }
+            } else {
+                img.dataset.failedAttempts = '1';
+                img.src = baseName + '.jpg';
+                return;
+            }
+            img.src = 'https://placehold.co/600x800/2d124d/e8b4b8?text=' + encodeURIComponent(baseName.toUpperCase());
+        }
+
+        // Password Checker (Password: Mansi)
+        function checkPassword() {
+            const input = document.getElementById('passInput').value.trim();
+            const gate = document.getElementById('passwordGate');
+            const card = document.getElementById('passwordCard');
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Matches exact password 'Mansi' (case insensitive fallback allowed)
+            if (input === 'Mansi' || input === 'mansi') {
+                playChimeSound(800);
+                errorMsg.classList.add('hidden');
+                
+                // Pop out animation
+                card.classList.add('pop-out');
+                setTimeout(() => {
+                    gate.classList.add('hidden');
+                    document.getElementById('envelopeScreen').classList.remove('hidden');
+                    triggerSuperFireworks();
+                }, 600);
+            } else {
+                card.classList.remove('shake');
+                void card.offsetWidth; // Trigger reflow
+                card.classList.add('shake');
+                errorMsg.classList.remove('hidden');
+                playChimeSound(250);
+            }
+        }
+
+        // Open Envelope Function
+        function openEnvelope() {
+            const env = document.getElementById('envelopeObj');
+            env.classList.add('open');
+            playChimeSound(700);
+
+            setTimeout(() => {
+                document.getElementById('envelopeScreen').style.opacity = '0';
+                document.getElementById('envelopeScreen').style.transition = 'opacity 0.6s ease';
+                setTimeout(() => {
+                    document.getElementById('envelopeScreen').classList.add('hidden');
+                    document.getElementById('mainWishPage').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    triggerSuperFireworks();
+                }, 600);
+            }, 500);
+
+            if (!isAudioPlaying) {
+                toggleAudio(null);
+            }
+        }
+
+        // Lock Again (Back Button)
+        function lockAgain() {
+            document.getElementById('envelopeScreen').classList.add('hidden');
+            document.getElementById('passwordGate').classList.remove('hidden');
+            document.getElementById('passwordCard').classList.remove('pop-out');
+            document.getElementById('passInput').value = '';
+        }
+
+        // Photo Explosion Modal
+        function triggerPhotoExplosion() {
+            playChimeSound(900);
+            document.getElementById('explosionModal').classList.remove('hidden');
+            triggerSuperFireworks();
+        }
+
+        function closeExplosionModal() {
+            document.getElementById('explosionModal').classList.add('hidden');
+        }
+
+        // STAGE 5: Gift Box Modal Handlers
+        function openGiftModal() {
+            playChimeSound(850);
+            document.getElementById('explosionModal').classList.add('hidden');
+            document.getElementById('giftModal').classList.remove('hidden');
+            resetGiftBoxes();
+        }
+
+        function closeGiftModal() {
+            document.getElementById('giftModal').classList.add('hidden');
+        }
+
+        function resetGiftBoxes() {
+            document.getElementById('giftBoxesContainer').classList.remove('hidden');
+            document.getElementById('giftRevealStage').classList.add('hidden');
+            document.getElementById('finalHusbandMessage').classList.add('hidden');
+        }
+
+        function openGiftBox(boxNum) {
+            playChimeSound(1000);
+            triggerSuperFireworks();
+
+            const container = document.getElementById('giftBoxesContainer');
+            const revealStage = document.getElementById('giftRevealStage');
+            const itemGraphic = document.getElementById('giftItemGraphic');
+            const finalMsg = document.getElementById('finalHusbandMessage');
+
+            container.classList.add('hidden');
+            revealStage.classList.remove('hidden');
+
+            let contentHTML = '';
+
+            if (boxNum === 1) {
+                // Box 1: 1000 Rupee Birthday Note
+                contentHTML = `
+                    <div class="space-y-3">
+                        <div class="text-6xl md:text-7xl">💵</div>
+                        <div class="px-4 py-2 rounded-xl bg-emerald-600/80 text-white font-bold border border-emerald-300 shadow-lg text-sm md:text-base">
+                            PKR 1000 Birthday Gift Note 🎂💸
+                        </div>
+                        <p class="text-xs text-emerald-200 font-poppins">A special 1000 Rupees Birthday Gift for my Bubu!</p>
+                    </div>
+                `;
+            } else if (boxNum === 2) {
+                // Box 2: Empty Thumb
+                contentHTML = `
+                    <div class="space-y-3">
+                        <div class="text-6xl md:text-7xl">👍</div>
+                        <div class="px-4 py-2 rounded-xl bg-amber-600/80 text-white font-bold border border-amber-300 shadow-lg text-sm md:text-base">
+                            Khali Thumb (Better luck next time! 😜)
+                        </div>
+                        <p class="text-xs text-amber-200 font-poppins">Sirf mera pyara sa thumbs up mila!</p>
+                    </div>
+                `;
+            } else if (boxNum === 3) {
+                // Box 3: Ladies Watch
+                contentHTML = `
+                    <div class="space-y-3">
+                        <div class="text-6xl md:text-7xl">⌚</div>
+                        <div class="px-4 py-2 rounded-xl bg-rose-600/80 text-white font-bold border border-rose-300 shadow-lg text-sm md:text-base">
+                            Luxury Ladies Watch ✨
+                        </div>
+                        <p class="text-xs text-rose-200 font-poppins">An elegant watch for my Queen Sidra!</p>
+                    </div>
+                `;
+            }
+
+            itemGraphic.innerHTML = contentHTML;
+
+            // Trigger 360-degree rotation & scale animation
+            itemGraphic.classList.remove('spin-zoom-anim');
+            void itemGraphic.offsetWidth; // Reflow
+            itemGraphic.classList.add('spin-zoom-anim');
+
+            // Display final Rehman message after rotation animation completes (1.2 sec)
+            setTimeout(() => {
+                finalMsg.classList.remove('hidden');
+                triggerSuperFireworks();
+            }, 1300);
+        }
+
+        // Lightbox Zoom
+        function openLightbox(src) {
+            if (!src) return;
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // Tap Heart Particle Creation
+        function spawnTapHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'tap-heart';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            const emojis = ['❤️', '💖', '✨', '👑', '🌸'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+        function handleGlobalClick(e) {
+            if (e.clientX && e.clientY) {
+                spawnTapHeart(e.clientX, e.clientY);
+            }
+        }
+
+        // Synthesizer Chimes / Audio Engine
+        function playChimeSound(freq = 523.25) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.4, audioCtx.currentTime + 0.3);
+
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            } catch (e) {}
+        }
+
+        let melodyInterval = null;
+        function toggleAudio(e) {
+            if (e) e.stopPropagation();
+            const soundIcon = document.getElementById('soundIcon');
+            const soundLabel = document.getElementById('soundLabel');
+
+            if (!isAudioPlaying) {
+                isAudioPlaying = true;
+                soundIcon.innerText = "🔊";
+                soundLabel.innerText = "Melody Playing";
+                startProceduralPianoMelody();
+            } else {
+                isAudioPlaying = false;
+                soundIcon.innerText = "🎵";
+                soundLabel.innerText = "Play Melody";
+                if (melodyInterval) {
+                    clearInterval(melodyInterval);
+                    melodyInterval = null;
+                }
+            }
+        }
+
+        function startProceduralPianoMelody() {
+            if (melodyInterval) return;
+            const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+            let step = 0;
+
+            melodyInterval = setInterval(() => {
+                if (!isAudioPlaying) {
+                    clearInterval(melodyInterval);
+                    melodyInterval = null;
+                    return;
+                }
+                playChimeSound(notes[step % notes.length]);
+                step++;
+            }, 800);
+        }
+
+        // Confetti Fireworks Engine
+        function triggerSuperFireworks(e) {
+            if (e) e.stopPropagation();
+            var count = 220;
+            var defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55, colors: ['#ffd700', '#ff1493'] });
+            fire(0.2, { spread: 60, colors: ['#ffffff', '#e8b4b8'] });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // Particle Canvas Background
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * -0.5 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.y < 0 || this.x < 0 || this.x > canvas.width) {
+                    this.reset();
+                    this.y = canvas.height;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 215, 0, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            for (let i = 0; i < 45; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = function() {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
